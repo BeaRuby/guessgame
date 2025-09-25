@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Number Guessing Game</title>
+  <script src="randominteger.js"></script>
+</head>
+<body>
+  <h2>Guess the Number (1-100)</h2>
+  <p>You have 10 tries.</p>
+
+  <input type="number" id="guess" min="1" max="100" placeholder="Enter your guess">
+  <button onclick="checkGuess()">Submit</button>
+
+  <p id="msg"></p> 
+  <p>Tries left: <span id="tries">10</span></p>
+  <p>Previous guesses: <span id="prev"></span></p>
+
+  <button onclick="startGame()" style="display:none" id="restart">Play Again</button>
+
+  <script>
+    let targetNum, triesLeft, prevGuesses;
+
+    function startGame() {
+      targetNum = randomInt(); 
+      triesLeft = 10;
+      prevGuesses = [];
+      
+
+      document.getElementById("tries").textContent = triesLeft;
+      document.getElementById("prev").textContent = "";
+      document.getElementById("msg").textContent = "";
+      document.getElementById("guess").value = "";
+      document.getElementById("restart").style.display = "none";
+    }
+
+    function checkGuess() {
+      const userGuess = parseInt(document.getElementById("guess").value);
+      const msgEl = document.getElementById("msg");
+
+      if (isNaN(userGuess) || userGuess < 1 || userGuess > 100) {
+        msgEl.textContent = "Please enter a number between 1-100!";
+        return;
+      }
+
+      prevGuesses.push(userGuess);
+      triesLeft--;
+        
+      document.getElementById("tries").textContent = triesLeft;
+      document.getElementById("prev").textContent = prevGuesses.join(", ");
+      
+      if (userGuess === targetNum) {
+        msgEl.textContent = `Correct! It's ${targetNum} (used ${10 - triesLeft} tries).`;
+        document.getElementById("restart").style.display = "inline";
+      } else if (triesLeft === 0) {
+        msgEl.textContent = `Game over! The number was ${targetNum}.`;
+        document.getElementById("restart").style.display = "inline";
+      } else if (userGuess < targetNum) {
+        msgEl.textContent = "Too low! Try again.";
+      } else {
+        msgEl.textContent = "Too high! Try again.";
+      }
+    
+      document.getElementById("guess").value = "";
+    }
+    startGame();
+  </script>
+</body>
+</html>
